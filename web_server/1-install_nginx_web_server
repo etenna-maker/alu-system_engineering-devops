@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# This script installs nginx and makes it show "Holberton School" on the home page
+
+# Get the newest list of programs we can install
+sudo apt-get update -y
+
+# Install nginx (-y means "yes, don't ask me")
+sudo apt-get install -y nginx
+
+# Put our text into the home page file that nginx shows
+echo "Holberton School for the win!" | sudo tee /var/www/html/index.html
+
+# Restart nginx so it uses the new page (we use service, not systemctl)
+sudo service nginx restart
