@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Installs nginx and configures it with a redirect, custom 404 page, and an X-Served-By header set to the server hostname
+
+# Get the newest list of programs we can install
+sudo apt-get update -y
+
+# Install nginx (-y means "yes, don't ask me")
+sudo apt-get install -y nginx
+
+# Home page and custom 404 page
+echo "Holberton School for the win!" | sudo tee /var/www/html/index.html
+echo "Ceci n'est pas une page" | sudo tee /var/www/html/404.html
+
+# Add a 301 redirect for /redirect_me (only if it is not already there)
+if ! grep -q "redirect_me" /etc/nginx/sites-available/default; then
+    sudo sed -i '/server_name _;/a location /redirect_me { return 301 https://www.youtube.com/watch?v=QH2-TGUlwu4; }' /etc/nginx/sites-available/default
+fi
+
+# Use our custom 404 page (only if it is not already there)
+if ! grep -q "error_page 404" /etc/nginx/sites-available/default; then
+    sudo sed -i '/server_name _;/a error_page 404 /404.html;' /etc/nginx/sites-available/default
+fi
+
+# Add the X-Served-By header with the server hostname (only if it is not already there)
+# shellcheck disable=SC2016,SC2154
+if ! grep -q "X-Served-By" /etc/nginx/sites-available/default; then
+    sudo sed -i '/server_name _;/a add_header X-Served-By $hostname;' /etc/nginx/sites-available/default
+fi
+
+# Restart nginx so it uses the new config (we use service, not systemctl)
+sudo service nginx restart
