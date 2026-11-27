@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 - Lost in the hills</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(#0b1d3a, #1f4e79);
+    color: #fff;
+    text-align: center;
+    overflow: hidden;
+  }
+  .code {
+    font-size: 8rem;
+    font-weight: bold;
+    letter-spacing: 10px;
+    animation: float 3s ease-in-out infinite;
+  }
+  h1 { font-size: 2rem; margin: 10px 0; }
+  p { font-size: 1.1rem; opacity: 0.85; margin-bottom: 25px; }
+  a {
+    padding: 12px 28px;
+    background: #f4b400;
+    color: #0b1d3a;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 30px;
+  }
+  a:hover { background: #fff; }
+  .hills {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 160px;
+    background:
+      radial-gradient(ellipse at 20% 100%, #2e7d32 40%, transparent 41%),
+      radial-gradient(ellipse at 60% 100%, #388e3c 45%, transparent 46%),
+      radial-gradient(ellipse at 95% 100%, #1b5e20 40%, transparent 41%);
+    z-index: -1;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+</style>
+</head>
+<body>
+  <div class="code">404</div>
+  <h1>Ceci n'est pas une page</h1>
+  <p>You wandered too far into the land of a thousand hills. This page doesn't exist.</p>
+  <a href="/">Take me home</a>
+  <div class="hills"></div>
+</body>
+</html>
